@@ -14,7 +14,9 @@ class Quiz {
 
     constructor() {
         for (const id of ['A', 'B', 'C', 'D']) {
-            this.#choices[id] = this.get('choice-' + id)
+            const el = this.get('choice-' + id)
+            this.#choices[id] = el;
+            el.parentElement.addEventListener('click', this.onChoice(id))
         }
         this.setStage(0)
     }
@@ -37,6 +39,12 @@ class Quiz {
 
     get(id) {
         return document.getElementById(id)
+    }
+
+    onChoice = (id) => {
+        return function() {
+            console.log("choice:" + id)
+        }
     }
 }
 
