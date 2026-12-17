@@ -18,6 +18,14 @@ class Quiz {
             this.#choices[id] = el;
             el.parentElement.addEventListener('click', this.onChoice(id))
         }
+
+        this.get('hint-phone').addEventListener('click', () => {
+            confetti({
+              particleCount: 500,
+              spread: 500,
+              origin: { y: 0.4 }
+            });
+  })
         this.setStage(0)
     }
 
@@ -46,6 +54,7 @@ class Quiz {
             console.log("choice:" + id)
         }
     }
+
 }
 
 document.addEventListener("DOMContentLoaded", () => {
