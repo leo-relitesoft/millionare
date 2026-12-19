@@ -12,10 +12,11 @@ class Quiz {
     #stage
     #choices = {}
     #score = {}
-    #modal
+    #modalSuccess
+    #modalFailure
 
     constructor() {
-        this.initModal()
+        this.initModals()
         this.initScore()
         for (const id of ['A', 'B', 'C', 'D']) {
             const el = this.get('choice-' + id)
@@ -64,13 +65,14 @@ class Quiz {
             this.celebrate()
             setTimeout(this.celebrate, 500)
             setTimeout(this.celebrate, 1000)
-            setTimeout(this.showModal, 1500)
+            setTimeout(this.modalSuccess, 1500)
             this.setScore()
     }
 
     makeFailure = (el) => {
             el.classList.add('animate__hinge')
             setTimeout((element)=>element.style.opacity='0%', 2000, el)
+            setTimeout(this.modalFailure, 2000)
     }
 
     setScore = () => {
@@ -91,18 +93,30 @@ class Quiz {
         })
     }
 
-    initModal = () => {
-        this.#modal = document.getElementById('modal-dialog');
-        document.getElementById('modal-close').addEventListener('click', this.closeModal);
+    initModals = () => {
+        this.#modalSuccess = document.getElementById('modal-success');
+        document.getElementById('modal-success-close').addEventListener('click', this.closeModalSuccess);
+
+        this.#modalFailure = document.getElementById('modal-failure');
+        document.getElementById('modal-failure-close').addEventListener('click', this.closeModalFailure);
     }
 
-    showModal = () => {
-        this.#modal.showModal()
+    modalSuccess = () => {
+        this.#modalSuccess.querySelector('#modal-success-text').innerText = this.#stage.correct.comment
+        this.#modalSuccess.showModal()
     }
 
-    closeModal = () => {
-        this.#modal.close()
+    modalFailure = () => {
+        this.#modalFailure.showModal()
+    }
+
+    closeModalSuccess = () => {
+        this.#modalSuccess.close()
         this.next()
+    }
+
+    closeModalFailure = () => {
+        this.#modalFailure.close()
     }
 
     initScore = () => {

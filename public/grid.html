@@ -125,10 +125,17 @@
     </div>
   </div>
 
-<dialog id="modal-dialog">
-  <h2>Modal Title</h2>
-  <p>This dialog is automatically centered.</p>
-  <button id="modal-close">Close</button>
+<dialog id="modal-success">
+  <h2 id="modal-success-title">И это правильный ответ!</h2>
+  <p id="modal-success-text"></p>
+  <div id="modal-success-close"  class="button">Следующий вопрос</div>
 </dialog>
+
+  <dialog id="modal-failure">
+  <h2 id="modal-failure-title">К сожалению, это неверный ответ</h2>
+  <p id="modal-failure-text">Хотите попробовать ответить еще раз?</p>
+  <div id="modal-failure-close" class="button">Дайте шанс!</div>
+</dialog>
+
 </body>
 </html>

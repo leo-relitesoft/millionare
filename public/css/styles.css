@@ -202,6 +202,7 @@ dialog {
       width: 90%;
       box-shadow: var(--shadow);
 
+    color: var(--button-color);
     background: var(--primary-background);
 }
 
@@ -209,5 +210,28 @@ dialog {
 dialog::backdrop {
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(2px);
+}
+
+dialog h2 {
+    margin-top:0;
+}
+
+dialog .button {
+    border: 2px solid #7ea8ce;
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    width: 40%;
+    margin:auto;
+    color: var(--button-color);
+    background-color: var(--button-background);
+    cursor: pointer;
+    margin-top: 6rem;
+    text-align: center;
+}
+
+dialog .button:hover {
+    box-shadow: var(--shadow);
+    color: #e6f2fd;
+    background-color: var(--button-background-hover);
 }
 
