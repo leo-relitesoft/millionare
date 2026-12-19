@@ -16,25 +16,23 @@ class Quiz {
         for (const id of ['A', 'B', 'C', 'D']) {
             const el = this.get('choice-' + id)
             this.#choices[id] = el;
-            el.parentElement.addEventListener('click', this.onChoice(id))
+            el.addEventListener('click', this.makeChoice)
         }
 
-        this.get('hint-phone').addEventListener('click', () => {
-            confetti({
-              particleCount: 500,
-              spread: 500,
-              origin: { y: 0.4 }
-            });
-  })
         this.setStage(0)
     }
 
     setStage = (i) => {
         this.#stage = new Stage(i, questions[i])
         const stage = this.#stage
+        console.log(stage)
         this.get('question').innerText = stage.question
         for (const id of ['A', 'B', 'C', 'D']) {
-            this.#choices[id].innerText = stage.answers[id]
+            const el = this.#choices[id]
+            const child = el.querySelector('.choice_text')
+            child.innerText = stage.answers[id]
+            el.style.opacity='100%'
+            el.className='answers_choice'
         }
     }
 
@@ -49,10 +47,31 @@ class Quiz {
         return document.getElementById(id)
     }
 
-    onChoice = (id) => {
-        return function() {
-            console.log("choice:" + id)
+    makeChoice = (event) => {
+        const el = event.currentTarget
+        if (this.isCorrect(el)) {
+            el.classList.add('correct')
+            setTimeout()
+        } else {
+            el.classList.add('animate__hinge')
+            this.ce
+            setTimeout((element)=>element.style.opacity='0%', 2000, el)
         }
+    }
+
+    isCorrect = (el) => {
+        console.log(el.id)
+        console.log(this.#stage.correct.key)
+        const key = el.id.at(-1);
+        return key === this.#stage.correct.key
+    }
+
+    celebrate = () => {
+        confetti({
+            particleCount: 500,
+            spread: 500,
+            origin: { y: 0.4 }
+        })
     }
 
 }

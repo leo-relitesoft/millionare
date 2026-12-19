@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vertically Centered Layout</title>
   <link rel="stylesheet" type="text/css" href="css/styles.css">
+  <link rel="stylesheet" type="text/css" href="css/animate.min.css">
   <script src="js/index.js"></script>
   <script src="js/data.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+  <script src="js/confetti.js"></script>
 </head>
 <body>
   <div class="wrapper">
-    <div class="logo"><img src="img/logo.png"></div>
+    <div class="logo  animate__animated animate__rotateIn"><img class="" src="img/logo.png"></div>
     <div class="assistance">
       <div id="hint-50" class="button" style="font-size: 1.3rem;padding: 1rem 0.75rem;">50/50</div>
       <div id="hint-phone" class="button">
@@ -104,21 +105,21 @@
         Как стать миллионером фронтенд-разработчику на javascript?
       </div>
       <div class="answers">
-        <div class="answers_choice">
+        <div  id="choice-A" class="answers_choice">
           <div class="choice_letter">A</div>
-          <div id="choice-A" class="choice_text">Работать в IT</div>
+          <div class="choice_text">Работать в IT</div>
         </div>
-        <div class="answers_choice">
+        <div id="choice-B" class="answers_choice">
           <div class="choice_letter">B</div>
-          <div id="choice-B" class="choice_text">Работать курьером</div>
+          <div class="choice_text">Работать курьером</div>
         </div>
-        <div class="answers_choice">
+        <div id="choice-C" class="answers_choice">
           <div class="choice_letter">C</div>
-          <div id="choice-C" class="choice_text">Попросить денег у родителей</div>
+          <div class="choice_text">Попросить денег у родителей</div>
         </div>
-        <div class="answers_choice">
+        <div id="choice-D" class="answers_choice">
           <div class="choice_letter">D</div>
-          <div id="choice-D" class="choice_text">Дождаться пенсии</div>
+          <div class="choice_text">Дождаться пенсии</div>
         </div>
       </div>
     </div>
