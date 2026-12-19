@@ -64,7 +64,7 @@ class Quiz {
         this.setBusy()
         if (this.isCorrect(el)) {
             this.makeSuccess(el)
-            if (this.#stage.index === 3) {
+            if (this.#stage.index === 15) {
                 this.#modalWin.showModal()
             } else {
                 setTimeout(this.modalSuccess, 1500)
