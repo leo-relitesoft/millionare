@@ -74,6 +74,14 @@ div.assistance .button {
 
 }
 
+div.assistance .button.disabled ,
+div.assistance .button.disabled:hover {
+    background-color: var(--primary-background);
+    border-color: #405d75;
+    cursor: not-allowed;
+}
+
+
 div.assistance .button:hover {
     box-shadow: var(--shadow);
     color: #e6f2fd;
@@ -206,7 +214,6 @@ dialog {
     background: var(--primary-background);
 }
 
-/* Style the dimmed background */
 dialog::backdrop {
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(2px);
@@ -235,3 +242,39 @@ dialog .button:hover {
     background-color: var(--button-background-hover);
 }
 
+.users-chart {
+    width: 30rem;
+    height: 10rem;
+    display: flex;
+    justify-content: space-between;
+    margin:auto;
+}
+
+.chart-data {
+    height:100%;
+    background-color: var(--button-background);
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.chart-value {
+    border: 1px solid var(--button-color);
+    background-color: var(--button-background-hover);
+    height: 80%;
+}
+
+.chart-bar {
+    width:20%;
+
+}
+
+.chart-label {
+    color: var(--button-color);
+    text-align: center;
+    font-weight: bold;
+}
+
+.chart-choice {
+    text-align: center;
+    font-weight: bold;
+}

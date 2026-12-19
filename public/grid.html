@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vertically Centered Layout</title>
+  <title>Как стать миллионером</title>
   <link rel="stylesheet" type="text/css" href="css/styles.css">
   <link rel="stylesheet" type="text/css" href="css/animate.min.css">
   <script src="js/index.js"></script>
@@ -15,7 +15,7 @@
     <div class="logo  animate__animated animate__rotateIn"><img class="" src="img/logo.png"></div>
     <div class="assistance">
       <div id="hint-50" class="button" style="font-size: 1.3rem;padding: 1rem 0.75rem;">50/50</div>
-      <div id="hint-phone" class="button">
+      <div id="hint-friend" class="button">
         <img src="img/phone-volume-solid-full.svg">
       </div>
       <div id="hint-users" class="button">
@@ -131,11 +131,61 @@
   <div id="modal-success-close"  class="button">Следующий вопрос</div>
 </dialog>
 
-  <dialog id="modal-failure">
+<dialog id="modal-failure">
   <h2 id="modal-failure-title">К сожалению, это неверный ответ</h2>
   <p id="modal-failure-text">Хотите попробовать ответить еще раз?</p>
   <div id="modal-failure-close" class="button">Дайте шанс!</div>
 </dialog>
+
+<dialog id="modal-users">
+  <h2 id="modal-users-title">Подсказка: мнение зала</h2>
+  <div id="modal-users-chart" class="users-chart">
+
+    <div class="chart-bar">
+      <div class="chart-data"  id="data-A" >
+        <div class="chart-value" style="height:80%"></div>
+        <div class="chart-label">80%</div>
+      </div>
+      <div class="chart-choice">A</div>
+    </div>
+
+    <div class="chart-bar">
+      <div class="chart-data" id="data-B" >
+        <div class="chart-value" style="height:30%"></div>
+        <div class="chart-label">30%</div>
+      </div>
+      <div class="chart-choice">B</div>
+    </div>
+
+    <div class="chart-bar">
+      <div class="chart-data" id="data-C" >
+        <div class="chart-value" style="height:50%"></div>
+        <div class="chart-label">50%</div>
+      </div>
+      <div class="chart-choice">C</div>
+    </div>
+
+    <div class="chart-bar">
+      <div class="chart-data"  id="data-D" >
+        <div class="chart-value" style="height:20%"></div>
+        <div class="chart-label">20%</div>
+     </div>
+      <div class="chart-choice">D</div>
+    </div>
+   </div>
+
+  <div id="modal-users-close" class="button">Закрыть</div>
+</dialog>
+
+<dialog id="modal-friend">
+  <h2 id="modal-friend-title">Подсказка: звонок другу</h2>
+  <p>Думаю, что правильным ответом будет:
+    <span id="modal-friend-text" class="friend-hint"></span>
+  </p>
+  <div id="modal-friend-close" class="button">Закрыть</div>
+</dialog>
+
+
 
 </body>
 </html>
