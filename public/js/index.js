@@ -51,10 +51,11 @@ class Quiz {
         const el = event.currentTarget
         if (this.isCorrect(el)) {
             el.classList.add('correct')
-            setTimeout()
+            this.celebrate()
+            setTimeout(this.celebrate, 500)
+            setTimeout(this.celebrate, 1000)
         } else {
             el.classList.add('animate__hinge')
-            this.ce
             setTimeout((element)=>element.style.opacity='0%', 2000, el)
         }
     }
@@ -86,4 +87,9 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
         console.error('Element with id="hint-users" was not found');
     }
+
+    const modal = document.getElementById('myModal');
+    document.getElementById('hint-users').addEventListener('click', () => modal.showModal());
+    document.getElementById('closeBtn').addEventListener('click', () => modal.close());
+
 })

@@ -1,3 +1,11 @@
+:root {
+    --primary-background: #0b000c;
+    --shadow: 0 0 40px 5px rgba(72, 135, 202, 0.8);
+    --button-background: #2a3d4d;
+    --button-background-hover:#405d75;
+    --button-color: #cae4fb;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -10,7 +18,7 @@ html, body {
     font-size: 1rem;
     line-height: 1.5;
     color: #222222;
-    background-color: #0b000c;
+    background-color: var(--primary-background);
     overflow:hidden;
 }
 
@@ -60,16 +68,16 @@ div.assistance .button {
     border-radius: 2rem;
     height: 4rem;
 
-    color: #cae4fb;
-    background-color: #2a3d4d;
+    color: var(--button-color);
+    background-color: var(--button-background);
     cursor: pointer;
 
 }
 
 div.assistance .button:hover {
-    box-shadow: 0 0 20px 5px rgba(72, 135, 202, 0.8);
+    box-shadow: var(--shadow);
     color: #e6f2fd;
-    background-color: #405d75;
+    background-color: var(--button-background-hover);
 }
 
 
@@ -94,14 +102,14 @@ div.score_line {
 
 div.score_line:hover {
     border-radius: 16px;
-    box-shadow: 0 0 20px 5px rgba(72, 135, 202, 0.8);
+    box-shadow: var(--shadow);
     background: rgba(72, 135, 202, 0.8);
     color: #ead39a;
 
 }
 
 div.score_line.fireproof {
-    color: #cae4fb;
+    color: var(--button-color);
 }
 
 div.score_line.success {
@@ -141,8 +149,8 @@ div.quiz .question {
     border-radius: 1.5rem;
     height: 4rem;
 
-    color: #cae4fb;
-    background-color: #2a3d4d;
+    color: var(--button-color);
+    background-color: var(--button-background);
     margin-top: 1rem;
     padding: 0 0;
     align-items: center;
@@ -154,13 +162,15 @@ div.quiz .answers_choice .choice_letter {
     color: goldenrod;
 }
 
-div.quiz .answers_choice.correct {
+div.quiz .answers_choice.correct,
+div.quiz .answers_choice.correct:hover
+{
     background: #2a9e04;
 }
 
 div.quiz .question:hover {
-    box-shadow: 0 0 20px 5px rgba(72, 135, 202, 0.8);
-
+    box-shadow: var(--shadow);
+    background: var(--button-background-hover);
 }
 div.quiz .question {
     width: 100%;
@@ -172,8 +182,8 @@ div.quiz .question {
 }
 
 div.quiz .answers_choice:hover {
-    box-shadow: 0 0 20px 5px rgba(72, 135, 202, 0.8);
-
+    box-shadow: var(--shadow);
+    background-color: var(--button-background-hover)
 }
 div.quiz .answers_choice {
     cursor: pointer;
@@ -182,4 +192,22 @@ div.quiz .answers_choice {
 }
 
 
+
+dialog {
+      margin: auto;
+      padding: 1.5rem;
+      border: 2px solid var(--button-color);
+      border-radius: 8px;
+      max-width: 800px;
+      width: 90%;
+      box-shadow: var(--shadow);
+
+    background: var(--primary-background);
+}
+
+/* Style the dimmed background */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+}
 
