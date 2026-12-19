@@ -284,3 +284,8 @@ dialog .button:hover {
     font-style: italic;
     color:goldenrod;
 }
+
+.win-text {
+    font-weight: bold;
+    color:limegreen;
+}

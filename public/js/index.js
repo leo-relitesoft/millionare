@@ -16,6 +16,8 @@ class Quiz {
     #modalFailure
     #modalUsers
     #modalFriend
+    #modalWin
+    #busy = false
 
     constructor() {
         this.initModals()
@@ -55,14 +57,23 @@ class Quiz {
     }
 
     makeChoice = (event) => {
+        if (this.isBusy()) {
+            return false
+        }
         const el = event.currentTarget
+        this.setBusy()
         if (this.isCorrect(el)) {
             this.makeSuccess(el)
-            setTimeout(this.modalSuccess, 1500)
+            if (this.#stage.index === 3) {
+                this.#modalWin.showModal()
+            } else {
+                setTimeout(this.modalSuccess, 1500)
+            }
         } else {
             this.makeFailure(el)
             setTimeout(this.modalFailure, 2000)
         }
+        setTimeout(this.setFree, 2000)
     }
 
     makeSuccess = (el) => {
@@ -78,6 +89,10 @@ class Quiz {
             setTimeout((element)=>element.style.opacity='0%', 2000, el)
     }
 
+
+    setBusy = () => { this.#busy = true }
+    setFree = () => { this.#busy = false }
+    isBusy = () => {return this.#busy }
 
 
     setScore = () => {
@@ -110,6 +125,9 @@ class Quiz {
 
         this.#modalFriend = document.getElementById('modal-friend');
         document.getElementById('modal-friend-close').addEventListener('click', this.closeModalFriend);
+
+        this.#modalWin = document.getElementById('modal-win');
+        document.getElementById('modal-win-close').addEventListener('click', this.closeModalWin);
     }
 
     modalSuccess = () => {
@@ -138,6 +156,10 @@ class Quiz {
         this.#modalUsers.close()
     }
 
+    closeModalWin = () => {
+        window.location.reload()
+    }
+
 
     initScore = () => {
         for(const child of this.get('score').children) {
@@ -153,6 +175,7 @@ class Quiz {
     }
 
     hint50 = (event) => {
+        this.setBusy()
         switch (this.#stage.correct.key) {
             case 'A':
             case 'D':
@@ -165,6 +188,7 @@ class Quiz {
                 this.makeFailure(this.#choices['D'])
                 break
         }
+        setTimeout(this.setFree, 1500)
         this.buttonDisable(event.currentTarget)
     }
 
