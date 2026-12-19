@@ -192,6 +192,8 @@ class Quiz {
     }
 
     hintFriend = (event) => {
+        this.get("modal-friend-text").innerText = this.#stage.answers[this.#stage.correct.key]
+        this.#modalFriend.showModal()
         this.buttonDisable(event.currentTarget)
     }
 

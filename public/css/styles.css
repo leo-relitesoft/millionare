@@ -278,3 +278,9 @@ dialog .button:hover {
     text-align: center;
     font-weight: bold;
 }
+
+.friend-hint {
+    font-weight: bold;
+    font-style: italic;
+    color:goldenrod;
+}
