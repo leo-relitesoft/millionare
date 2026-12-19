@@ -29,7 +29,6 @@ class Quiz {
     setStage = (i) => {
         this.#stage = new Stage(i, questions[i])
         const stage = this.#stage
-        console.log(stage)
         this.get('question').innerText = stage.question
         for (const id of ['A', 'B', 'C', 'D']) {
             const el = this.#choices[id]
@@ -80,8 +79,6 @@ class Quiz {
     }
 
     isCorrect = (el) => {
-        console.log(el.id)
-        console.log(this.#stage.correct.key)
         const key = el.id.at(-1);
         return key === this.#stage.correct.key
     }
